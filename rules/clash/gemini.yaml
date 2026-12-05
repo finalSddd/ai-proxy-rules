@@ -1,0 +1,26 @@
+# Google Gemini / AI Studio / DeepMind / NotebookLM Rule-Provider for Clash / Mihomo
+# Updated: 2026-12-05
+# Source: https://github.com/finalSddd/ai-proxy-rules
+
+payload:
+  - DOMAIN,gemini.google.com
+  - DOMAIN,aistudio.google.com
+  - DOMAIN,makersuite.google.com
+  - DOMAIN,bard.google.com
+  - DOMAIN,notebooklm.google.com
+  - DOMAIN,jules.google.com
+  - DOMAIN,labs.google
+  - DOMAIN-SUFFIX,labs.google
+  - DOMAIN-SUFFIX,deepmind.com
+  - DOMAIN-SUFFIX,deepmind.google
+  - DOMAIN-SUFFIX,generativeai.google
+  - DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
+  - DOMAIN,generativelanguage.googleapis.com
+  - DOMAIN,alkalimakersuite-pa.clients6.google.com
+  - DOMAIN,geller-pa.googleapis.com
+  - DOMAIN,ai.google.dev
+  - DOMAIN,robinfrontend-pa.googleapis.com
+  - DOMAIN,antigravity.google
+  - DOMAIN-SUFFIX,antigravity.google
+  - DOMAIN-KEYWORD,alkalimakersuite
+  - DOMAIN-KEYWORD,generativelanguage

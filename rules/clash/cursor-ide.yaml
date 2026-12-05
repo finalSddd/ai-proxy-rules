@@ -1,0 +1,33 @@
+# AI Coding IDEs & Assistants (Cursor / Windsurf / GitHub Copilot / Perplexity / xAI Grok)
+# Updated: 2026-12-05
+# Source: https://github.com/finalSddd/ai-proxy-rules
+
+payload:
+  # Cursor
+  - DOMAIN-SUFFIX,cursor.sh
+  - DOMAIN-SUFFIX,cursor.com
+  - DOMAIN-SUFFIX,cursor-cdn.com
+  - DOMAIN-SUFFIX,cursorapi.com
+  - DOMAIN,api2.cursor.sh
+  - DOMAIN,api3.cursor.sh
+  - DOMAIN,repo42.cursor.sh
+  - PROCESS-NAME,Cursor
+  - PROCESS-NAME,Cursor Helper
+
+  # Windsurf / Codeium
+  - DOMAIN-SUFFIX,codeium.com
+  - DOMAIN-SUFFIX,windsurf.com
+  - DOMAIN-SUFFIX,codeiumdata.com
+  - PROCESS-NAME,Windsurf
+
+  # GitHub Copilot
+  - DOMAIN,api.githubcopilot.com
+  - DOMAIN,copilot-proxy.githubusercontent.com
+  - DOMAIN,copilot-telemetry.githubusercontent.com
+  - DOMAIN-SUFFIX,githubcopilot.com
+
+  # Perplexity & Grok (xAI)
+  - DOMAIN-SUFFIX,perplexity.ai
+  - DOMAIN-SUFFIX,pplx.ai
+  - DOMAIN-SUFFIX,x.ai
+  - DOMAIN-SUFFIX,grok.com

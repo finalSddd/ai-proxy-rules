@@ -1,0 +1,21 @@
+# Mihomo / Clash Verge Rev / Mihomo Party 示例配置片段
+# 核心原则：为 AI 单独建立手动固定策略组（select），不要绑定 url-test 自动切换！
+
+proxy-groups:
+  - name: AI-Fixed
+    type: select
+    # 建议手动选中 1 个干净的美国 / 日本 / 新加坡非香港节点，避免频繁跨国切换触发风控
+    include-all: true
+    exclude-filter: "(?i)港|HK|Hong|澳|MO|Macau|俄|RU|剩余|到期|官网"
+
+rule-providers:
+  ai-all:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/finalSddd/ai-proxy-rules/main/rules/clash/ai-all.yaml"
+    path: ./ruleset/ai-all.yaml
+    interval: 86400
+
+rules:
+  # 将此规则置于通用代理/MATCH 规则之前
+  - RULE-SET,ai-all,AI-Fixed

@@ -1,0 +1,62 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain": [
+        "auth0.openai.com",
+        "openaiapi-site.azureedge.net",
+        "servd-anthropic-website.b-cdn.net",
+        "statsig.anthropic.com",
+        "gemini.google.com",
+        "aistudio.google.com",
+        "makersuite.google.com",
+        "bard.google.com",
+        "notebooklm.google.com",
+        "jules.google.com",
+        "generativelanguage.googleapis.com",
+        "alkalimakersuite-pa.clients6.google.com",
+        "geller-pa.googleapis.com",
+        "ai.google.dev",
+        "robinfrontend-pa.googleapis.com",
+        "copilot-proxy.githubusercontent.com"
+      ],
+      "domain_suffix": [
+        "openai.com",
+        "chatgpt.com",
+        "oaistatic.com",
+        "oaiusercontent.com",
+        "sora.com",
+        "chat.com",
+        "ai.com",
+        "anthropic.com",
+        "claude.ai",
+        "claude.com",
+        "claudeusercontent.com",
+        "clau.de",
+        "labs.google",
+        "deepmind.com",
+        "deepmind.google",
+        "generativeai.google",
+        "antigravity.google",
+        "cursor.sh",
+        "cursor.com",
+        "cursor-cdn.com",
+        "cursorapi.com",
+        "codeium.com",
+        "windsurf.com",
+        "codeiumdata.com",
+        "githubcopilot.com",
+        "perplexity.ai",
+        "pplx.ai",
+        "x.ai",
+        "grok.com",
+        "midjourney.com"
+      ],
+      "domain_keyword": [
+        "openai",
+        "alkalimakersuite",
+        "generativelanguage"
+      ]
+    }
+  ]
+}

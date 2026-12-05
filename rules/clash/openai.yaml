@@ -1,0 +1,25 @@
+# OpenAI / ChatGPT / Sora / Codex Classical Rule-Provider for Clash / Mihomo
+# Updated: 2026-12-05
+# Source: https://github.com/finalSddd/ai-proxy-rules
+
+payload:
+  - DOMAIN-SUFFIX,openai.com
+  - DOMAIN-SUFFIX,chatgpt.com
+  - DOMAIN-SUFFIX,oaistatic.com
+  - DOMAIN-SUFFIX,oaiusercontent.com
+  - DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
+  - DOMAIN-SUFFIX,openaiapi-site.azureedge.net
+  - DOMAIN-SUFFIX,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
+  - DOMAIN-SUFFIX,openaicomproductionae4b.blob.core.windows.net
+  - DOMAIN-SUFFIX,production-openaicom-storage.azureedge.net
+  - DOMAIN-SUFFIX,sora.com
+  - DOMAIN-SUFFIX,chat.com
+  - DOMAIN-SUFFIX,ai.com
+  - DOMAIN,auth0.openai.com
+  - DOMAIN,cdn.auth0.com
+  - DOMAIN,challenges.cloudflare.com
+  - DOMAIN,identrust.com
+  - DOMAIN,browser-intake-datadoghq.com
+  - DOMAIN-KEYWORD,openai
+  - PROCESS-NAME,ChatGPT
+  - PROCESS-NAME,codex

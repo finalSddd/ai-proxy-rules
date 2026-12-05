@@ -1,0 +1,20 @@
+# Anthropic / Claude / Claude Code Classical Rule-Provider for Clash / Mihomo
+# Updated: 2026-12-05
+# Source: https://github.com/finalSddd/ai-proxy-rules
+
+payload:
+  - DOMAIN-SUFFIX,anthropic.com
+  - DOMAIN-SUFFIX,claude.ai
+  - DOMAIN-SUFFIX,claude.com
+  - DOMAIN-SUFFIX,claudeusercontent.com
+  - DOMAIN-SUFFIX,clau.de
+  - DOMAIN,servd-anthropic-website.b-cdn.net
+  - DOMAIN,cdn.usefathom.com
+  - DOMAIN,statsig.anthropic.com
+  - DOMAIN,sentry.io
+  - PROCESS-NAME,Claude
+  - PROCESS-NAME,claude
+  - PROCESS-NAME,Claude Helper
+  - PROCESS-NAME,Claude Helper (Renderer)
+  - PROCESS-NAME,Claude Helper (GPU)
+  - PROCESS-NAME,Claude Helper (Plugin)
