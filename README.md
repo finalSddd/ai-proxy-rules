@@ -50,7 +50,11 @@ rules:
 
 如果你不想每次更新订阅都被覆盖规则，直接导入 [`examples/mihomo-party-override.js`](examples/mihomo-party-override.js) 作为全局覆写脚本，即可自动创建 `AI-Fixed` 分组（自动排除香港/俄罗斯等禁区节点）并置顶 `RULE-SET,ai-all,AI-Fixed`。
 
-### 3. Sing-box 编译为 `.srs`
+### 3. 链式代理：前置中转 + 纯净静态住宅 IP 落地（高风控防封）
+
+如果普通机场共享机房 IP 在 Claude / ChatGPT 上频繁触发风控，可直接参考 [`examples/mihomo-dialer-proxy-residential-ai.yaml`](examples/mihomo-dialer-proxy-residential-ai.yaml)，通过 Mihomo 的 `dialer-proxy` 将 `ai-all.yaml` 规则流量经由低丢包前置专线转发至静态住宅 SOCKS5 出口。
+
+### 4. Sing-box 编译为 `.srs`
 
 ```bash
 sing-box rule-set compile --output ai-all.srs rules/sing-box/ai-all.json
@@ -58,13 +62,18 @@ sing-box rule-set compile --output ai-all.srs rules/sing-box/ai-all.json
 
 ---
 
-## 配套实战教程与工具参考
+## 配套实战教程与分层排错参考
 
-配置完规则后如果仍遇到 `Access Denied (1020)`、地区不支持或终端不走代理，通常是 **DNS 泄露、未开 TUN 或出口 IP 欺诈分过高** 导致的，可对照以下实测资料排查：
+配置完规则后如果仍遇到 `Access Denied (1020)`、地区不支持、ChatGPT 降智或终端不走代理，通常是 **DNS 泄露、未开 TUN 或出口 IP 欺诈分过高** 导致的，可对照以下实测资料排查：
 
+- **ChatGPT 无法连接 / 降智 / WebSocket 443 排错**：[ChatGPT 无法建立连接与连通性分层排查指南](https://xianlulab.com/platforms/chatgpt)
+- **Claude 封号与地区不支持排查**：[Claude App Unavailable in Region 与纯净 IP 防风控指南](https://xianlulab.com/platforms/claude)
+- **Gemini 地区不支持 / 日本节点送中 / 图片上传报错**：[Google Gemini 地区限制与多模态上传排错手册](https://xianlulab.com/platforms/gemini)
+- **链式代理前置 + 住宅 IP 落地实操**：[Clash Verge Rev / FlClash / 小火箭 dialer-proxy 链式代理配置指南](https://xianlulab.com/proxies/dialer-proxy-residential-ip)
+- **English Troubleshooting Guides**：[Fix Clash Verge Rev & FlClash TUN Mode No Internet (dns-hijack & strict-route)](https://xianlulab.com/en/clash-verge-rev-tun-mode-no-internet-dns-fix) | [Mihomo dialer-proxy Chained Residential SOCKS5 Guide](https://xianlulab.com/en/mihomo-clash-verge-dialer-proxy-residential-socks5)
+- **全平台代理客户端官方下载**：[2026 Clash Verge Rev / FlClash / ClashFX / 小火箭 / V2Box 官方下载目录](https://xianlulab.com/clients)
 - **Cursor / Gemini 地区限制与规则实战**：[Cursor / Gemini 地区限制解决：Clash AI 分流规则实战](https://jichangce.com/cursor-gemini-ai-proxy-rules-guide/)
 - **终端 CLI 工具走代理**：[Claude Code 与 Codex 终端代理配置指南](https://jichangce.com/claude-code-codex-cli-proxy-guide/)
-- **DNS 泄露与 TUN 排障**：[Clash Verge Rev / Mihomo DNS 泄露与 TUN 冲突排查](https://jichangce.com/clash-verge-rev-dns-leak-fix/)
 - **订阅清洗与格式转换**：[纯前端零隐私上传订阅转换与规则清洗工具](https://jichangce.com/tools/)（浏览器本地运算，不上传节点 Token）
 - **AI 纯净出口与家宽节点参考**：[2026 AI 专用机场推荐与防封实测（ChatGPT / Claude / Gemini）](https://jichangce.com/ai-proxy-services-chatgpt-claude-2026/)
 

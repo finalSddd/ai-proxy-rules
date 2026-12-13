@@ -1,0 +1,39 @@
+# Clash Verge Rev / FlClash / Mihomo 链式代理（前置专线 + 住宅 SOCKS5 落地）AI 分流示例
+# 配合 rules/clash/ai-all.yaml 使用，解决 Claude 封号、ChatGPT 降智与 Gemini 地区限制
+# 详细图文排错：https://xianlulab.com/proxies/dialer-proxy-residential-ip
+
+prepend-proxies:
+  - name: "Residential-US-Exit"
+    type: socks5
+    server: us.example-residential.com
+    port: 10800
+    username: "YOUR_USERNAME"
+    password: "YOUR_PASSWORD"
+    udp: true
+    dialer-proxy: "AI-Transit-Fallback"
+
+prepend-proxy-groups:
+  - name: "AI-Transit-Fallback"
+    type: fallback
+    include-all: true
+    filter: "(?i)日本|JP|新加坡|SG|美国|US|香港|HK"
+    exclude-filter: "(?i)剩余|到期|官网|倍率|5x"
+    url: "https://cp.cloudflare.com/generate_204"
+    interval: 180
+
+  - name: "AI-Clean-Egress"
+    type: select
+    proxies:
+      - "Residential-US-Exit"
+      - "AI-Transit-Fallback"
+
+rule-providers:
+  ai-all:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/finalSddd/ai-proxy-rules/main/rules/clash/ai-all.yaml"
+    path: ./ruleset/ai-all.yaml
+    interval: 86400
+
+prepend-rules:
+  - RULE-SET,ai-all,AI-Clean-Egress
